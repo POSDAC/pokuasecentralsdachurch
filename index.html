@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pokuase Central SDA Church</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--blue:#2563eb;--dark:#080e20;--white:#fff;--muted:rgba(255,255,255,0.68)}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:74px;background:rgba(5,10,22,0.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.08)}
+    .nav-name{display:flex;flex-direction:column;gap:2px}
+    .nav-name strong{font-size:19px;font-weight:900;color:#fff;letter-spacing:-0.3px;text-transform:uppercase;line-height:1.1;text-shadow:0 0 30px rgba(255,255,255,0.3)}
+    .nav-name span{font-size:11px;font-weight:500;color:#60a5fa;letter-spacing:1.5px;text-transform:uppercase}
+    .nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+    .nav-links a:hover{color:var(--white)}
+    .nav-links .cta{background:var(--blue);color:var(--white)!important;padding:9px 22px;border-radius:50px;font-weight:600!important}
+    .nav-links .cta:hover{background:#1d4ed8!important}
+    .nav-logo img{height:54px;filter:brightness(0) invert(1);opacity:.9}
+    .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+    .burger span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px}
+
+    .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;background-image:url('IMG_9513.JPG');background-size:cover;background-position:center}
+    .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(5,10,22,.25) 0%,rgba(5,10,22,.75) 50%,rgba(5,10,22,.96) 100%)}
+    .hero-text{position:relative;z-index:2;margin-left:auto;max-width:530px;padding:140px 60px 80px 30px}
+    .hero-church-name{font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#60a5fa;margin-bottom:16px;display:block}
+    .hero-text h1{font-size:clamp(34px,4vw,54px);font-weight:800;line-height:1.13;margin-bottom:22px}
+    .hero-text p{font-size:16px;line-height:1.8;color:var(--muted);margin-bottom:34px}
+    .btn{display:inline-block;background:var(--blue);color:var(--white);padding:13px 30px;border-radius:50px;font-size:15px;font-weight:600;text-decoration:none;transition:all .2s;border:none;cursor:pointer;font-family:inherit}
+    .btn:hover{background:#1d4ed8;transform:translateY(-1px)}
+
+    .times{background:linear-gradient(90deg,#112051,#0f1f45,#112051);border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);padding:30px 40px;display:flex;justify-content:center;gap:60px;flex-wrap:wrap}
+    .t-item{display:flex;align-items:center;gap:14px}
+    .t-icon{width:46px;height:46px;background:rgba(37,99,235,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:1px solid rgba(37,99,235,.35)}
+    .t-lbl{font-size:11px;color:var(--muted);letter-spacing:.5px;margin-bottom:3px}
+    .t-val{font-size:15px;font-weight:700}
+
+    .cards-sec{position:relative;padding:100px 40px;overflow:hidden;background:linear-gradient(160deg,#0c1830 0%,#0f2050 50%,#0c1830 100%);text-align:center}
+    .cards-sec::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 55% at 15% 50%,rgba(37,99,235,.22) 0%,transparent 60%),radial-gradient(ellipse 55% 70% at 85% 30%,rgba(37,99,235,.15) 0%,transparent 60%)}
+    .swirl{position:absolute;inset:0;pointer-events:none}
+    .swirl svg{width:100%;height:100%;opacity:.1}
+    .cards-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:50px;max-width:1080px;margin:0 auto}
+    .c-card{display:flex;flex-direction:column;align-items:center}
+    .c-circle{width:190px;height:190px;border-radius:50%;overflow:hidden;margin-bottom:26px;border:4px solid rgba(255,255,255,.15);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+    .c-circle img{width:100%;height:100%;object-fit:cover}
+    .c-card h2{font-size:24px;font-weight:700;margin-bottom:14px}
+    .c-card p{font-size:15px;line-height:1.78;color:var(--muted);margin-bottom:26px;max-width:290px}
+
+    .about-sec{padding:100px 40px;position:relative;overflow:hidden;background:var(--dark)}
+    .about-sec::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 70% at 90% 50%,rgba(37,99,235,.1) 0%,transparent 60%)}
+    .about-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1080px;margin:0 auto;position:relative;z-index:2}
+    .a-img{border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.55);position:relative}
+    .a-img img{width:100%;height:440px;object-fit:cover;display:block}
+    .a-img-ov{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(5,10,22,.95),transparent);padding:30px 24px 20px}
+    .a-img-ov strong{display:block;font-size:15px;font-weight:700}
+    .a-img-ov span{font-size:13px;color:var(--muted)}
+    .tag{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#60a5fa;margin-bottom:10px;display:block}
+    .a-text h2{font-size:clamp(26px,3vw,40px);font-weight:800;line-height:1.2;margin-bottom:18px}
+    .a-text p{font-size:15px;color:var(--muted);line-height:1.85;margin-bottom:15px}
+
+    .pastor-sec{padding:100px 40px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(160deg,#0f2050 0%,#0c1830 100%)}
+    .pastor-sec::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(37,99,235,.13) 0%,transparent 70%)}
+    .pastor-sec h2{font-size:clamp(26px,3vw,40px);font-weight:800;margin-bottom:46px}
+    .p-card{position:relative;z-index:2;max-width:520px;margin:0 auto;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:46px 38px;backdrop-filter:blur(8px)}
+    .p-photo{width:130px;height:130px;border-radius:50%;overflow:hidden;margin:0 auto 20px;border:4px solid rgba(96,165,250,.4);box-shadow:0 8px 32px rgba(0,0,0,.5)}
+    .p-photo img{width:100%;height:100%;object-fit:cover;object-position:top}
+    .p-name{font-size:22px;font-weight:700;margin-bottom:5px}
+    .p-role{font-size:12px;color:#60a5fa;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:22px}
+    .p-quote{font-size:15px;color:var(--muted);line-height:1.8;font-style:italic;border-left:3px solid var(--blue);padding-left:16px;text-align:left}
+
+    .contact-sec{padding:100px 40px;position:relative;overflow:hidden;background:var(--dark)}
+    .contact-sec h2{font-size:clamp(26px,3vw,40px);font-weight:800;margin-bottom:50px;text-align:center}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;max-width:980px;margin:0 auto;position:relative;z-index:2}
+    .cc-list{display:flex;flex-direction:column;gap:14px}
+    .cc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;transition:all .2s}
+    .cc:hover{background:rgba(37,99,235,.15);border-color:rgba(37,99,235,.45);transform:translateX(4px)}
+    .cc-icon{width:44px;height:44px;background:rgba(37,99,235,.22);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;border:1px solid rgba(37,99,235,.3)}
+    .cc-lbl{font-size:12px;color:var(--muted);margin-bottom:3px}
+    .cc-val{font-size:14px;font-weight:600}
+    .map-wrap{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.09)}
+    .map-wrap iframe{width:100%;height:180px;border:none;display:block}
+
+    .contact-form{display:flex;flex-direction:column;gap:14px}
+    .contact-form h3{font-size:20px;font-weight:700;margin-bottom:2px}
+    .contact-form p{font-size:14px;color:var(--muted)}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .fg{display:flex;flex-direction:column;gap:5px}
+    .fg label{font-size:12px;font-weight:500;color:rgba(255,255,255,.65)}
+    .fg input,.fg textarea{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);border-radius:10px;padding:11px 14px;font-size:14px;font-family:inherit;color:var(--white);outline:none;transition:border-color .2s}
+    .fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.28)}
+    .fg input:focus,.fg textarea:focus{border-color:var(--blue);background:rgba(37,99,235,.09)}
+    .fg textarea{resize:vertical;min-height:108px}
+    .submit-btn{background:var(--blue);color:var(--white);border:none;padding:14px;border-radius:50px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;width:100%;transition:all .2s}
+    .submit-btn:hover{background:#1d4ed8;transform:translateY(-1px)}
+
+    footer{background:#030810;padding:50px 40px 26px;border-top:1px solid rgba(255,255,255,.05)}
+    .ft{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:40px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.05);margin-bottom:22px}
+    .fb img{height:48px;filter:brightness(0) invert(1);opacity:.75;margin-bottom:12px;display:block}
+    .fb-name{font-size:15px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+    .fb p{font-size:13px;color:rgba(255,255,255,.38);line-height:1.7;max-width:230px}
+    .fcol h4{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:14px}
+    .fcol ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+    .fcol a{color:rgba(255,255,255,.42);text-decoration:none;font-size:14px;transition:color .2s}
+    .fcol a:hover{color:#60a5fa}
+    .fb2{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:rgba(255,255,255,.28)}
+
+    .fi{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+    .fi.vis{opacity:1;transform:translateY(0)}
+
+    @media(max-width:860px){
+      .nav-links{display:none}.burger{display:flex}
+      nav{padding:0 20px}
+      .nav-name strong{font-size:15px}
+      .hero-text{padding:110px 20px 70px;margin:0 auto;max-width:100%}
+      .cards-grid{grid-template-columns:1fr;gap:48px}
+      .about-inner{grid-template-columns:1fr;gap:38px}
+      .contact-grid{grid-template-columns:1fr}
+      .row2{grid-template-columns:1fr}
+      .times{gap:24px;padding:24px 20px}
+      .cards-sec,.about-sec,.pastor-sec,.contact-sec{padding:70px 20px}
+      footer{padding:40px 20px 22px}
+      .ft{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-name">
+    <strong>Pokuase Central SDA Church</strong>
+    <span>Seventh-day Adventist &middot; Pokuase, Accra</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">Who We Are</a></li>
+    <li><a href="#beliefs">What We Believe</a></li>
+    <li><a href="#contact" class="cta">Contact Us</a></li>
+  </ul>
+  <div class="nav-logo"><img src="adventist-symbol--white.png" alt="SDA Logo"/></div>
+  <button class="burger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-text fi">
+    <span class="hero-church-name">Pokuase Central SDA Church</span>
+    <h1>We are ready to<br/>pray for you</h1>
+    <p>Are you facing challenges that seem too big to handle? Jesus walks with you through every dark valley. His hand is reaching out to you right now. Come worship with us every Saturday and experience the life-changing power of prayer.</p>
+    <a href="#contact" class="btn">Join Us &rarr;</a>
+  </div>
+</section>
+
+<!-- TIMES STRIP -->
+<div class="times">
+  <div class="t-item">
+    <div class="t-icon">&#128343;</div>
+    <div><div class="t-lbl">SERVICE TIMES</div><div class="t-val">Every Saturday &middot; 8:00 AM &ndash; 1:00 PM</div></div>
+  </div>
+  <div class="t-item">
+    <div class="t-icon">&#128205;</div>
+    <div><div class="t-lbl">LOCATION</div><div class="t-val">Pokuase, Accra, Ghana</div></div>
+  </div>
+  <div class="t-item">
+    <div class="t-icon">&#128222;</div>
+    <div><div class="t-lbl">CALL US</div><div class="t-val">0241 100 109</div></div>
+  </div>
+</div>
+
+<!-- CARDS -->
+<section id="beliefs" class="cards-sec">
+  <div class="swirl">
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-100,300 Q200,80 500,300 Q800,520 1100,200 Q1300,50 1400,300" stroke="white" stroke-width="1.5" fill="none"/>
+      <path d="M-100,420 Q300,180 600,400 Q900,620 1200,300" stroke="white" stroke-width="1" fill="none"/>
+      <ellipse cx="200" cy="300" rx="280" ry="180" stroke="white" stroke-width="0.7" fill="none" opacity="0.6"/>
+      <ellipse cx="950" cy="240" rx="240" ry="170" stroke="white" stroke-width="0.7" fill="none" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="cards-grid">
+    <div class="c-card fi">
+      <div class="c-circle"><img src="IMG_9512.JPG" alt="Who We Are"/></div>
+      <h2>Who We Are</h2>
+      <p>We are a vibrant SDA congregation in Pokuase, Accra, called by God to share the eternal gospel. Our mission is preparing hearts for Jesus' soon return.</p>
+      <a href="#about" class="btn">Learn More</a>
+    </div>
+    <div class="c-card fi">
+      <div class="c-circle"><img src="541643668_759471596880889_8209495420407382732_n.jpg" alt="What We Believe"/></div>
+      <h2>What We Believe</h2>
+      <p>Seventh-day Adventists accept the Bible as their only creed. We believe in a God whose love never fails, even in a broken world. Jesus is coming soon.</p>
+      <a href="#beliefs" class="btn">Learn More</a>
+    </div>
+    <div class="c-card fi">
+      <div class="c-circle"><img src="539350298_759176796910369_3726195669963903942_n.jpg" alt="What We Do"/></div>
+      <h2>What We Do</h2>
+      <p>Through worship, Bible study, and community outreach, we serve Pokuase and beyond. Following Jesus' example, we extend compassion and love to all.</p>
+      <a href="#contact" class="btn">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-sec">
+  <div class="about-inner">
+    <div class="a-img fi">
+      <img src="IMG_9521.jpg" alt="Congregation gathered inside church"/>
+      <div class="a-img-ov">
+        <strong>Pokuase Central SDA Church</strong>
+        <span>Pokuase, Accra, Ghana</span>
+      </div>
+    </div>
+    <div class="a-text fi">
+      <div class="tag">About Our Church</div>
+      <h2>A Community Rooted in Scripture &amp; Faith</h2>
+      <p>Pokuase Central SDA Church is a warm and welcoming congregation in Pokuase, Accra. We are part of the worldwide Seventh-day Adventist movement &mdash; a global family of believers committed to the Bible as our only creed.</p>
+      <p>Led by Pastor Emmanuel Danyame Quaicoo, we gather every Saturday from 8:00 AM to 1:00 PM to worship, study the Word, and grow together in faith. Whether you are a long-time member or visiting for the first time, you are welcome here.</p>
+      <p>Our doors are open to all. Come as you are, and experience the love of Christ in our community.</p>
+      <br/>
+      <a href="#contact" class="btn">Visit Us This Saturday &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- PASTOR -->
+<section class="pastor-sec">
+  <div class="tag fi" style="text-align:center">Our Leadership</div>
+  <h2 class="fi">Meet Our Pastor</h2>
+  <div class="p-card fi">
+    <div class="p-photo">
+      <img src="ea4cff1c-1b87-4bca-8378-2d8741fd4c17.jpg" alt="Pastor Emmanuel Danyame Quaicoo"/>
+    </div>
+    <div class="p-name">Pr. Emmanuel Danyame Quaicoo</div>
+    <div class="p-role">Senior Pastor &middot; Pokuase Central SDA Church</div>
+    <p class="p-quote">"We are called to reflect the love of Christ in all we do &mdash; in our worship, our community, and our daily lives. You are welcome here, and we are praying for you."</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-sec">
+  <div class="tag" style="text-align:center">Get In Touch</div>
+  <h2 class="fi">Contact Us</h2>
+  <div class="contact-grid">
+
+    <!-- LEFT: Info cards -->
+    <div class="cc-list fi">
+      <a href="tel:0241100109" class="cc">
+        <div class="cc-icon">&#128222;</div>
+        <div><div class="cc-lbl">Phone</div><div class="cc-val">0241 100 109</div></div>
+      </a>
+      <a href="mailto:pokuasesdachurch@gmail.com" class="cc">
+        <div class="cc-icon">&#9993;</div>
+        <div><div class="cc-lbl">Email</div><div class="cc-val">pokuasesdachurch@gmail.com</div></div>
+      </a>
+      <div class="cc">
+        <div class="cc-icon">&#128205;</div>
+        <div><div class="cc-lbl">Location</div><div class="cc-val">Pokuase, Accra, Ghana</div></div>
+      </div>
+      <div class="cc">
+        <div class="cc-icon">&#128343;</div>
+        <div><div class="cc-lbl">Service Times</div><div class="cc-val">Every Saturday &middot; 8:00 AM &ndash; 1:00 PM</div></div>
+      </div>
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.2!2d-0.2295!3d5.6783!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sPokuase+Central+SDA+church!5e0!3m2!1sen!2sgh!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <!-- RIGHT: Contact form connected to Formspree -->
+    <form class="contact-form fi" action="https://formspree.io/f/mzdjdaqw" method="POST">
+      <h3>Send Us a Message</h3>
+      <p>We'd love to hear from you. Fill in the form and we'll get back to you shortly.</p>
+      <div class="row2">
+        <div class="fg">
+          <label>First Name</label>
+          <input type="text" name="first_name" placeholder="John" required/>
+        </div>
+        <div class="fg">
+          <label>Last Name</label>
+          <input type="text" name="last_name" placeholder="Doe" required/>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="you@email.com" required/>
+      </div>
+      <div class="fg">
+        <label>Phone (optional)</label>
+        <input type="tel" name="phone" placeholder="0XX XXX XXXX"/>
+      </div>
+      <div class="fg">
+        <label>Message</label>
+        <textarea name="message" placeholder="How can we help you?" required></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Send Message &rarr;</button>
+    </form>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div class="fb">
+      <img src="adventist-symbol--white.png" alt="SDA Logo"/>
+      <div class="fb-name">Pokuase Central SDA Church</div>
+      <p>A community of faith rooted in Scripture, open to all.</p>
+    </div>
+    <div class="fcol">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Who We Are</a></li>
+        <li><a href="#beliefs">What We Believe</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:0241100109">&#128222; 0241 100 109</a></li>
+        <li><a href="mailto:pokuasesdachurch@gmail.com">&#9993; pokuasesdachurch@gmail.com</a></li>
+        <li><a href="#">&#128205; Pokuase, Accra, Ghana</a></li>
+        <li><a href="#">&#128343; Sat &middot; 8:00 AM &ndash; 1:00 PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fb2">
+    <span>&copy; 2025 Pokuase Central SDA Church. All rights reserved.</span>
+    <span>Made with love for God's glory</span>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('vis'), i * 110);
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+  function toggleNav() {
+    const ul = document.querySelector('.nav-links');
+    if (ul.style.display === 'flex') {
+      ul.style.display = 'none';
+    } else {
+      ul.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:74px;left:0;right:0;background:rgba(3,8,16,.97);padding:24px 20px;gap:22px;border-bottom:1px solid rgba(255,255,255,.06);z-index:199;';
+    }
+  }
+</script>
+</body>
+</html>
